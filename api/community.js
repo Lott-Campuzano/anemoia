@@ -77,7 +77,7 @@ module.exports = async function handler(req, res) {
   }
 
   const { supabaseUrl, publishableKey } = getConfig();
-  const upstreamUrl = `${supabaseUrl}/functions/v1/community-api`;
+  const upstreamUrl = `${supabaseUrl}/functions/v1/anemoia-api`;
 
   const headers = {
     "content-type": "application/json",
@@ -96,7 +96,7 @@ module.exports = async function handler(req, res) {
     headers["x-forwarded-for"] = clientIp;
   }
 
-  // Always lock requests proxied through this endpoint to the Anemoia namespace.
+  // Always lock requests proxied through this endpoint to the isolated Anemoia API.
   const forwardedBody = { ...payload, app: "anemoia" };
 
   try {
