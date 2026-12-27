@@ -134,3 +134,11 @@ npx vercel dev
 ```
 
 Licencia [MIT](LICENSE) · 2026 [Lott Campuzano](https://lott-campuzano.vercel.app/).
+
+### Documentación y Ayuda
+
+- **Manual completo (Getting Started → Problemas y soluciones):** [`docs/DOCUMENTACION.md`](docs/DOCUMENTACION.md)
+- **Página de ayuda interactiva:** `ayuda.html` *(se publica en Vercel al importar el repositorio)*
+- **Contacto (únicos medios oficiales):**
+  - Abrir un Issue en GitHub: <https://github.com/Lott-Campuzano/anemoia/issues/new>
+  - Correo electrónico: <mailto:lott-campuzano@proton.me> (`lott-campuzano@proton.me`)

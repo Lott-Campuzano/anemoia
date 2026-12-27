@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Centro de ayuda y solución de problemas de Anemoia: inicio rápido, invitaciones literarias, tema Papel/Noche, Vercel + Supabase y contacto oficial.">
+  <title>Ayuda y solución de problemas — Anemoia</title>
+  <script>(function(){try{var t=localStorage.getItem("anemoia.theme.v1");if(t!=="paper"&&t!=="night"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"night":"paper";}document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/anemoia.css">
+</head>
+<body data-page="ayuda">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="an-wrap site-header__bar">
+      <a class="site-brand" href="./index.html" aria-label="Anemoia — Inicio">
+        <img class="site-brand__mark" src="./assets/img/favicon.svg" alt="" width="26" height="26">
+        <span class="site-brand__word">Anemoia</span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="./index.html">Portada</a>
+        <a href="./archivo.html">Archivo</a>
+        <a href="./autores.html">Autores</a>
+        <a href="./invitacion.html">Invitación</a>
+        <a href="./ayuda.html" aria-current="page">Ayuda</a>
+      </nav>
+      <div class="site-header__actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Cambiar entre tema Papel y Noche">
+          <span class="theme-toggle__dot" aria-hidden="true"></span>
+          <span data-theme-label>Noche</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido" class="an-wrap an-help-page">
+    <section class="an-help-hero">
+      <p class="an-help-kicker">Autoservicio · Archivo literario por invitación</p>
+      <h1>Ayuda y solución de problemas</h1>
+      <p class="an-help-lead">Resuelve dudas sobre lectura en temas Papel y Noche, envíos por invitación, despliegue en Vercel + Supabase y los únicos canales oficiales de contacto.</p>
+      <div class="an-help-pills">
+        <a href="#primeros-pasos">Primeros pasos</a>
+        <a href="#problemas">Problemas y soluciones</a>
+        <a href="#autodiagnostico">Autodiagnóstico</a>
+        <a href="#contacto">Contacto oficial</a>
+        <a href="https://github.com/Lott-Campuzano/anemoia/blob/main/docs/DOCUMENTACION.md" target="_blank" rel="noopener noreferrer">Manual completo ↗</a>
+      </div>
+    </section>
+
+    <section class="an-help-section" id="primeros-pasos">
+      <h2>Primeros pasos (Getting Started)</h2>
+      <pre class="an-help-code"><code>git clone https://github.com/Lott-Campuzano/anemoia.git
+cd anemoia
+python3 -m http.server 4173</code></pre>
+    </section>
+
+    <section class="an-help-section" id="problemas">
+      <h2>Problemas comunes y soluciones</h2>
+      <div class="an-help-toolbar">
+        <label class="an-sr-only" for="help-filter">Filtrar problemas de Anemoia</label>
+        <input id="help-filter" class="an-help-search" type="search" placeholder="Filtrar: demo, tema, invitación, admin, Supabase, Vercel…" autocomplete="off">
+        <button id="help-clear" class="an-help-btn" type="button">Limpiar</button>
+        <p id="help-count" class="an-help-count" aria-live="polite">6 soluciones disponibles</p>
+      </div>
+      <div class="an-help-list">
+        <details class="an-help-item" data-help-item open>
+          <summary>Siguen apareciendo textos demo</summary>
+          <div class="an-help-item-body"><p>Mientras Supabase no tenga obras reales aprobadas, se muestran ejemplos temporales. Se retiran automáticamente al aprobar el primer texto real en <code>admin.html</code>.</p></div>
+        </details>
+        <details class="an-help-item" data-help-item>
+          <summary>El tema Papel / Noche no se recuerda</summary>
+          <div class="an-help-item-body"><p>Comprueba que el navegador permita <code>localStorage</code> (clave <code>anemoia.theme.v1</code>) fuera de navegación privada.</p></div>
+        </details>
+        <details class="an-help-item" data-help-item>
+          <summary>Mi código de invitación es inválido o ya fue usado</summary>
+          <div class="an-help-item-body"><p>Los códigos son de un solo uso y pueden expirar. Solicita uno nuevo desde <code>admin.html</code> o por los canales oficiales.</p></div>
+        </details>
+        <details class="an-help-item" data-help-item>
+          <summary>Error al abrir <code>admin.html</code> o moderar textos</summary>
+          <div class="an-help-item-body"><p>Revisa tu sesión en Supabase Auth, permisos RLS de curaduría y códigos <code>401/403</code> en la consola del navegador.</p></div>
+        </details>
+        <details class="an-help-item" data-help-item>
+          <summary>No cargan scripts o fuentes bajo <code>file://</code></summary>
+          <div class="an-help-item-body"><p>Ejecuta <code>python3 -m http.server 4173</code> y abre <code>http://localhost:4173</code>.</p></div>
+        </details>
+        <details class="an-help-item" data-help-item>
+          <summary>Los cambios de variables en Vercel no se reflejan</summary>
+          <div class="an-help-item-body"><p>Haz un <strong>Redeploy</strong> en Vercel tras guardar Environment Variables.</p></div>
+        </details>
+      </div>
+      <p id="help-empty" class="an-help-empty" hidden>No hay coincidencias con ese filtro. Prueba otro término o abre un Issue en GitHub.</p>
+    </section>
+
+    <section class="an-help-section" id="autodiagnostico">
+      <h2>Checklist de autodiagnóstico</h2>
+      <ol class="an-help-checklist">
+        <li>Abre Anemoia desde <code>http://localhost:4173</code> o Vercel.</li>
+        <li>Confirma que GitHub Pages esté desactivado (Anemoia va en Vercel).</li>
+        <li>Revisa errores de red o RLS en DevTools → Console.</li>
+        <li>Realiza Redeploy tras cambiar variables en Vercel.</li>
+        <li>Comprueba que <code>localStorage</code> esté habilitado para Papel/Noche.</li>
+      </ol>
+    </section>
+
+    <section class="an-help-section" id="contacto">
+      <h2>Contacto oficial</h2>
+      <p class="an-help-muted">Los únicos medios de contacto oficiales de Anemoia son GitHub Issues y correo electrónico.</p>
+      <div class="an-help-contact-grid">
+        <article class="an-help-card">
+          <h3>Abrir un Issue en GitHub</h3>
+          <p>Para errores reproducibles, fallos tipográficos o sugerencias editoriales.</p>
+          <a class="an-help-cta" href="https://github.com/Lott-Campuzano/anemoia/issues/new" target="_blank" rel="noopener noreferrer">Abrir Issue ↗</a>
+        </article>
+        <article class="an-help-card">
+          <h3>Escribir por correo</h3>
+          <p>Contacto directo para consultas privadas o invitaciones.</p>
+          <a class="an-help-cta an-help-cta--ghost" href="mailto:lott-campuzano@proton.me?subject=%5Banemoia%5D%20Ayuda">lott-campuzano@proton.me</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="an-wrap">
+      <div class="site-footer__inner">
+        <div class="site-footer__colophon">
+          <span class="site-footer__brand">Anemoia</span>
+          <p class="site-footer__note">Archivo literario por invitación · Poesía, prosa poética, ensayo breve, microcuento, crónica y epístola.</p>
+        </div>
+        <nav class="site-footer__nav" aria-label="Enlaces del colofón">
+          <a href="./index.html">Portada</a>
+          <a href="./archivo.html">Archivo</a>
+          <a href="./autores.html">Autores</a>
+          <a href="./invitacion.html">Invitación</a>
+          <a href="./admin.html">Curaduría</a>
+          <a href="./ayuda.html" aria-current="page">Ayuda</a>
+          <a href="https://github.com/Lott-Campuzano/anemoia/issues/new" target="_blank" rel="noopener noreferrer">Abrir Issue</a>
+          <a href="mailto:lott-campuzano@proton.me">lott-campuzano@proton.me</a>
+        </nav>
+      </div>
+      <p class="site-footer__signature">Hecho con &lt;3 por <a href="https://lott-campuzano.vercel.app/" target="_blank" rel="noopener noreferrer">Lott Campuzano</a></p>
+    </div>
+  </footer>
+
+  <script src="./assets/js/help.js" defer></script>
+</body>
+</html>
