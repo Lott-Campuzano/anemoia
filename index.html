@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Anemoia — nostalgia de los versos que aún no hemos vivido. Archivo literario comunitario por invitación dedicado a poesía, prosa poética, ensayo breve, microcuento, crónica y epístola.">
+  <title>Anemoia — Archivo literario por invitación</title>
+  <script>(function(){try{var t=localStorage.getItem("anemoia.theme.v1");if(t!=="paper"&&t!=="night"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"night":"paper";}document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/anemoia.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="an-wrap site-header__bar">
+      <a class="site-brand" href="./index.html" aria-label="Anemoia — Inicio">
+        <img class="site-brand__mark" src="./assets/img/favicon.svg" alt="" width="26" height="26">
+        <span class="site-brand__word">Anemoia</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="./index.html" aria-current="page">Portada</a>
+        <a href="./archivo.html">Archivo</a>
+        <a href="./autores.html">Autores</a>
+        <a href="./invitacion.html">Invitación</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Cambiar entre tema Papel y Noche">
+          <span class="theme-toggle__dot" aria-hidden="true"></span>
+          <span data-theme-label>Noche</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menú de navegación">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-drawer" id="mobile-menu" aria-label="Navegación móvil" hidden>
+      <div class="an-wrap mobile-drawer__links">
+        <a href="./index.html" aria-current="page">Portada</a>
+        <a href="./archivo.html">Archivo</a>
+        <a href="./autores.html">Autores</a>
+        <a href="./invitacion.html">Invitación</a>
+        <a href="./admin.html">Curaduría</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="an-masthead" aria-labelledby="masthead-title">
+      <div class="an-wrap an-masthead__grid">
+        <div>
+          <p class="an-rubric">Cuaderno literario comunitario · por invitación</p>
+          <h1 class="an-masthead__title" id="masthead-title">Anemoia</h1>
+          <p class="an-masthead__subtitle">nostalgia de los versos que aún no hemos vivido</p>
+        </div>
+
+        <div class="an-masthead__aside">
+          <p class="an-masthead__desc">
+            Archivo editorial para poesía, prosa poética, ensayo breve, microcuento, crónica y epístola.
+            Sin algoritmos, sin cronologías frenéticas: cada texto conserva su respiración y su margen.
+          </p>
+          <div class="an-masthead__meta">
+            <span id="an-stat-pieces">Cargando textos…</span>
+            <span aria-hidden="true">·</span>
+            <span id="an-stat-authors">Cargando autores…</span>
+          </div>
+          <div class="an-masthead__links">
+            <a class="an-btn an-btn--primary" href="./archivo.html">Explorar archivo</a>
+            <a class="an-btn" href="./invitacion.html">Tengo invitación</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="an-wrap">
+        <div class="an-demo-notice" id="an-demo-notice" role="status" hidden>
+          <span>Mostrando textos demo iniciales — se retirarán automáticamente conforme se publiquen textos reales de la comunidad.</span>
+          <span class="an-tag an-tag--demo">DEMO</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="an-section" aria-labelledby="featured-heading">
+      <div class="an-wrap">
+        <div class="an-section__head">
+          <h2 class="an-section__title" id="featured-heading">Pliego destacado</h2>
+          <span class="an-mono an-muted">Lectura en foco</span>
+        </div>
+        <div id="an-featured-spread">
+          <div class="an-empty">
+            <p class="an-mono">Preparando pliego de lectura…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="an-section an-section--bordered" aria-labelledby="index-heading">
+      <div class="an-wrap">
+        <div class="an-section__head">
+          <h2 class="an-section__title" id="index-heading">Índice del cuaderno</h2>
+          <span class="an-mono an-muted" id="an-index-count">Cargando…</span>
+        </div>
+
+        <div class="an-toolbar">
+          <div class="an-toolbar__row">
+            <div class="an-filters" id="an-filter-bar" role="group" aria-label="Filtrar por forma literaria">
+              <button type="button" class="an-pill is-active" data-form-filter="all" aria-pressed="true">Todas</button>
+              <button type="button" class="an-pill" data-form-filter="poesia" aria-pressed="false">Poesía</button>
+              <button type="button" class="an-pill" data-form-filter="prosa-poetica" aria-pressed="false">Prosa poética</button>
+              <button type="button" class="an-pill" data-form-filter="ensayo" aria-pressed="false">Ensayo breve</button>
+              <button type="button" class="an-pill" data-form-filter="microcuento" aria-pressed="false">Microcuento</button>
+            </div>
+            <a class="an-mono an-muted" href="./archivo.html">Ver índice completo →</a>
+          </div>
+        </div>
+
+        <div class="an-index-grid" id="an-pieces-grid">
+          <div class="an-empty" style="grid-column:1 / -1;border-top:0;border-left:0">
+            <p class="an-mono">Consultando catálogo literario…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="an-section an-section--bordered" aria-labelledby="inv-circle-heading">
+      <div class="an-wrap">
+        <div class="an-section__head">
+          <h2 class="an-section__title" id="inv-circle-heading">Cómo se publica en Anemoia</h2>
+          <a class="an-btn an-btn--sm" href="./invitacion.html">Entrar con código</a>
+        </div>
+
+        <div class="an-steps">
+          <article class="an-step">
+            <span class="an-step__num">01</span>
+            <h3 class="an-step__title">Enlace de un solo uso</h3>
+            <p class="an-step__text">
+              Cada escritor o poeta recibe una invitación personal <code>ANEMOIA-XXXX-XXXX</code> sin cuentas públicas ni muro abierto.
+            </p>
+          </article>
+
+          <article class="an-step">
+            <span class="an-step__num">02</span>
+            <h3 class="an-step__title">Composición fiel al verso</h3>
+            <p class="an-step__text">
+              El editor conserva saltos de línea, blancos de estrofa, dedicatoria, epígrafe y nota del autor con vista previa impresa.
+            </p>
+          </article>
+
+          <article class="an-step">
+            <span class="an-step__num">03</span>
+            <h3 class="an-step__title">Curaduría y archivo vivo</h3>
+            <p class="an-step__text">
+              Tras una lectura editorial tranquila, el texto y la ficha del autor se incorporan al archivo permanente de la comunidad.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="an-wrap">
+      <div class="site-footer__inner">
+        <div class="site-footer__colophon">
+          <span class="site-footer__brand">Anemoia</span>
+          <p class="site-footer__note">Archivo literario por invitación · Poesía, prosa poética, ensayo breve, microcuento, crónica y epístola.</p>
+        </div>
+        <nav class="site-footer__nav" aria-label="Enlaces del colofón">
+          <a href="./index.html">Portada</a>
+          <a href="./archivo.html">Archivo</a>
+          <a href="./autores.html">Autores</a>
+          <a href="./invitacion.html">Invitación</a>
+          <a href="./admin.html">Curaduría</a>
+        </nav>
+      </div>
+      <p class="site-footer__signature">Hecho con &lt;3 por <a href="https://lott-campuzano.vercel.app/" target="_blank" rel="noopener noreferrer">Lott Campuzano</a></p>
+    </div>
+  </footer>
+
+  <div class="an-modal" id="an-reader-modal" role="dialog" aria-modal="true" aria-labelledby="an-modal-title" hidden>
+    <div class="an-modal-sheet" tabindex="-1">
+      <div class="an-modal-head">
+        <div class="an-modal-head__meta" id="an-modal-meta"></div>
+        <div class="an-modal-controls">
+          <button type="button" class="an-modal-ctrl" id="an-font-dec" aria-label="Reducir tamaño de lectura" title="Reducir tamaño">A−</button>
+          <button type="button" class="an-modal-ctrl" id="an-font-inc" aria-label="Aumentar tamaño de lectura" title="Aumentar tamaño">A+</button>
+          <button type="button" class="an-modal-ctrl" id="an-copy-piece" aria-label="Copiar enlace a este texto">Enlace</button>
+          <button type="button" class="an-modal-close" id="an-modal-close" aria-label="Cerrar lectura">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M6 6L18 18M18 6L6 18" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="an-modal-body" id="an-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/supabase-client.js"></script>
+  <script src="./assets/js/main.js"></script>
+</body>
+</html>

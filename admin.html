@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Escritorio de curaduría y administración editorial de Anemoia.">
+  <title>Curaduría — Anemoia</title>
+  <script>(function(){try{var t=localStorage.getItem("anemoia.theme.v1");if(t!=="paper"&&t!=="night"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"night":"paper";}document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/anemoia.css">
+</head>
+<body data-page="admin">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="an-wrap site-header__bar">
+      <a class="site-brand" href="./index.html" aria-label="Anemoia — Inicio">
+        <img class="site-brand__mark" src="./assets/img/favicon.svg" alt="" width="26" height="26">
+        <span class="site-brand__word">Anemoia</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="./index.html">Portada</a>
+        <a href="./archivo.html">Archivo</a>
+        <a href="./autores.html">Autores</a>
+        <a href="./invitacion.html">Invitación</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <button type="button" class="an-btn an-btn--sm" id="admin-refresh" hidden>Sincronizar</button>
+        <button type="button" class="an-btn an-btn--sm an-btn--danger" id="admin-logout" hidden>Salir</button>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Cambiar entre tema Papel y Noche">
+          <span class="theme-toggle__dot" aria-hidden="true"></span>
+          <span data-theme-label>Noche</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menú de navegación">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-drawer" id="mobile-menu" aria-label="Navegación móvil" hidden>
+      <div class="an-wrap mobile-drawer__links">
+        <a href="./index.html">Portada</a>
+        <a href="./archivo.html">Archivo</a>
+        <a href="./autores.html">Autores</a>
+        <a href="./invitacion.html">Invitación</a>
+        <a href="./admin.html" aria-current="page">Curaduría</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="an-page-head" aria-labelledby="admin-title">
+      <div class="an-wrap an-page-head__row">
+        <div>
+          <p class="an-rubric">Mesa de edición</p>
+          <h1 class="an-page-head__title" id="admin-title">Curaduría de Anemoia</h1>
+          <p class="an-page-head__lead">
+            Revisa envíos comunitarios, emite invitaciones de un solo uso y administra textos, autores y seguridad directamente en Supabase.
+          </p>
+        </div>
+        <p class="an-mono an-muted" id="admin-sync-meta">Acceso restringido</p>
+      </div>
+    </section>
+
+    <section class="an-section">
+      <div class="an-wrap">
+        <div id="admin-gate" class="an-panel an-gate">
+          <p class="an-rubric" style="margin:0">Verificación del editor</p>
+          <h2 style="margin:0.4rem 0 0;font-weight:400;font-size:1.55rem">Clave de acceso</h2>
+          <p class="an-muted" style="margin:0.5rem 0 1.25rem;font-size:0.95rem">
+            La contraseña se valida en el servidor mediante PBKDF2-SHA256 y genera un token temporal de sesión.
+          </p>
+
+          <form id="admin-login-form" class="an-form">
+            <div class="an-field">
+              <label for="admin-password">Clave de curaduría</label>
+              <input id="admin-password" name="password" class="an-input an-input--mono" type="password" autocomplete="current-password" required placeholder="••••••••">
+            </div>
+            <div id="login-error" class="an-alert an-alert--error" role="alert" hidden></div>
+            <div>
+              <button type="submit" id="login-submit" class="an-btn an-btn--primary">Entrar al escritorio</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="admin-app" hidden>
+          <div class="an-stats" aria-label="Resumen editorial">
+            <div class="an-stat">
+              <strong class="an-stat__value" id="st-pending">0</strong>
+              <span class="an-stat__label">Pendientes</span>
+            </div>
+            <div class="an-stat">
+              <strong class="an-stat__value" id="st-invites">0</strong>
+              <span class="an-stat__label">Invitaciones activas</span>
+            </div>
+            <div class="an-stat">
+              <strong class="an-stat__value" id="st-real-pieces">0</strong>
+              <span class="an-stat__label">Textos reales</span>
+            </div>
+            <div class="an-stat">
+              <strong class="an-stat__value" id="st-demo-pieces">0</strong>
+              <span class="an-stat__label">Textos demo</span>
+            </div>
+            <div class="an-stat">
+              <strong class="an-stat__value" id="st-authors">0</strong>
+              <span class="an-stat__label">Autores activos</span>
+            </div>
+          </div>
+
+          <div class="an-demo-admin-banner" id="an-demo-admin-banner" hidden>
+            <div>
+              <span class="an-rubric">Textos demo iniciales activos</span>
+              <p id="an-demo-admin-text">
+                Los textos demo se retiran automáticamente conforme llegan textos reales, o puedes purgarlos definitivamente ahora.
+              </p>
+            </div>
+            <button type="button" class="an-btn an-btn--danger" id="btn-purge-demos">Retirar textos demo</button>
+          </div>
+
+          <div class="an-tabs" role="tablist" aria-label="Secciones de curaduría">
+            <button type="button" class="an-tab is-active" role="tab" aria-selected="true" data-admin-tab="submissions">
+              Envíos pendientes (<span id="tab-count-submissions">0</span>)
+            </button>
+            <button type="button" class="an-tab" role="tab" aria-selected="false" data-admin-tab="invites">
+              Invitaciones (<span id="tab-count-invites">0</span>)
+            </button>
+            <button type="button" class="an-tab" role="tab" aria-selected="false" data-admin-tab="pieces">
+              Textos (<span id="tab-count-pieces">0</span>)
+            </button>
+            <button type="button" class="an-tab" role="tab" aria-selected="false" data-admin-tab="authors">
+              Autores (<span id="tab-count-authors">0</span>)
+            </button>
+            <button type="button" class="an-tab" role="tab" aria-selected="false" data-admin-tab="audit">
+              Auditoría
+            </button>
+            <button type="button" class="an-tab" role="tab" aria-selected="false" data-admin-tab="security">
+              Seguridad
+            </button>
+          </div>
+
+          <!-- TAB 1: SUBMISSIONS -->
+          <section class="an-admin-section" data-admin-panel="submissions" aria-label="Envíos pendientes">
+            <div class="an-toolbar__row" style="margin-bottom:1.15rem">
+              <div class="an-filters" role="group" aria-label="Filtrar envíos por estado">
+                <button type="button" class="an-pill is-active" data-sub-filter="pending" aria-pressed="true">Pendientes</button>
+                <button type="button" class="an-pill" data-sub-filter="approved" aria-pressed="false">Aprobados</button>
+                <button type="button" class="an-pill" data-sub-filter="rejected" aria-pressed="false">Rechazados</button>
+                <button type="button" class="an-pill" data-sub-filter="all" aria-pressed="false">Todos</button>
+              </div>
+            </div>
+            <div id="admin-submissions-list"></div>
+          </section>
+
+          <!-- TAB 2: INVITES -->
+          <section class="an-admin-section" data-admin-panel="invites" aria-label="Invitaciones de un solo uso" hidden>
+            <div class="an-panel">
+              <p class="an-rubric" style="margin:0">Nueva invitación</p>
+              <h2 style="margin:0.35rem 0 1rem;font-weight:400;font-size:1.35rem">Generar enlace ANEMOIA-XXXX-XXXX</h2>
+
+              <form id="create-invite-form" class="an-form">
+                <div class="an-form-grid">
+                  <div class="an-field">
+                    <label for="inv-label">Etiqueta o destinatario (opcional)</label>
+                    <input id="inv-label" name="label" class="an-input" type="text" placeholder="Ej. Invitación para Elena · Número 01">
+                  </div>
+                  <div class="an-field">
+                    <label for="inv-max">Máximo de textos</label>
+                    <input id="inv-max" name="maxItems" class="an-input an-input--mono" type="number" min="1" max="12" value="1">
+                  </div>
+                  <div class="an-field">
+                    <label for="inv-days">Vigencia en días (0 = sin vencimiento)</label>
+                    <input id="inv-days" name="expiresDays" class="an-input an-input--mono" type="number" min="0" max="365" value="30">
+                  </div>
+                </div>
+                <div>
+                  <button type="submit" class="an-btn an-btn--primary">Generar invitación</button>
+                </div>
+              </form>
+
+              <div id="invite-created-box" class="an-alert an-alert--ok" style="margin-top:1rem" hidden></div>
+            </div>
+
+            <div class="an-panel">
+              <p class="an-rubric" style="margin:0 0 0.75rem">Historial de invitaciones</p>
+              <div id="admin-invites-list"></div>
+            </div>
+          </section>
+
+          <!-- TAB 3: PIECES -->
+          <section class="an-admin-section" data-admin-panel="pieces" aria-label="Gestión de textos" hidden>
+            <details class="an-details" style="margin-bottom:1.25rem">
+              <summary>
+                <span class="an-rubric">+ Publicar nuevo texto directamente</span>
+                <span class="an-mono an-muted">Desplegar compositor</span>
+              </summary>
+              <div class="an-details__body">
+                <form id="new-piece-form" class="an-form">
+                  <div class="an-form-grid">
+                    <div class="an-field">
+                      <label for="new-piece-title">Título *</label>
+                      <input id="new-piece-title" name="title" class="an-input" type="text" required>
+                    </div>
+                    <div class="an-field">
+                      <label for="new-piece-author">Autor *</label>
+                      <select id="new-piece-author" name="author_id" class="an-select" required></select>
+                    </div>
+                    <div class="an-field">
+                      <label for="new-piece-form-type">Forma literaria *</label>
+                      <select id="new-piece-form-type" name="form" class="an-select">
+                        <option value="poesia">Poesía</option>
+                        <option value="prosa-poetica">Prosa poética</option>
+                        <option value="ensayo">Ensayo breve</option>
+                        <option value="microcuento">Microcuento</option>
+                        <option value="cronica">Crónica</option>
+                        <option value="epistola">Epístola</option>
+                      </select>
+                    </div>
+                    <div class="an-field">
+                      <label for="new-piece-year">Año</label>
+                      <input id="new-piece-year" name="year" class="an-input an-input--mono" type="text" value="2026">
+                    </div>
+                    <div class="an-field">
+                      <label for="new-piece-dedication">Dedicatoria</label>
+                      <input id="new-piece-dedication" name="dedication" class="an-input" type="text">
+                    </div>
+                    <div class="an-field">
+                      <label for="new-piece-order">Orden editorial</label>
+                      <input id="new-piece-order" name="sort_order" class="an-input an-input--mono" type="number" value="0">
+                    </div>
+                    <div class="an-field an-field--full">
+                      <label for="new-piece-epigraph">Epígrafe</label>
+                      <input id="new-piece-epigraph" name="epigraph" class="an-input" type="text">
+                    </div>
+                    <div class="an-field an-field--full">
+                      <label for="new-piece-body">Texto completo *</label>
+                      <textarea id="new-piece-body" name="body" class="an-textarea an-textarea--manuscript" required></textarea>
+                    </div>
+                    <div class="an-field an-field--full">
+                      <label for="new-piece-note">Nota del autor</label>
+                      <textarea id="new-piece-note" name="author_note" class="an-textarea" rows="2"></textarea>
+                    </div>
+                  </div>
+                  <div class="an-check-row">
+                    <label><input type="checkbox" name="is_published" checked> Publicado</label>
+                    <label><input type="checkbox" name="featured"> Destacado en portada</label>
+                  </div>
+                  <div>
+                    <button type="submit" class="an-btn an-btn--primary">Guardar texto</button>
+                  </div>
+                </form>
+              </div>
+            </details>
+
+            <div class="an-search-box" style="margin-bottom:1rem">
+              <label class="sr-only" for="admin-piece-search">Filtrar textos</label>
+              <input id="admin-piece-search" class="an-search-input" type="search" placeholder="Filtrar textos por título, autor o forma…">
+            </div>
+
+            <div id="admin-pieces-list"></div>
+          </section>
+
+          <!-- TAB 4: AUTHORS -->
+          <section class="an-admin-section" data-admin-panel="authors" aria-label="Gestión de autores" hidden>
+            <details class="an-details" style="margin-bottom:1.25rem">
+              <summary>
+                <span class="an-rubric">+ Registrar nuevo autor</span>
+                <span class="an-mono an-muted">Desplegar ficha</span>
+              </summary>
+              <div class="an-details__body">
+                <form id="new-author-form" class="an-form">
+                  <div class="an-form-grid">
+                    <div class="an-field">
+                      <label for="na-name">Nombre *</label>
+                      <input id="na-name" name="name" class="an-input" type="text" required>
+                    </div>
+                    <div class="an-field">
+                      <label for="na-alias">Seudónimo / alias</label>
+                      <input id="na-alias" name="alias" class="an-input" type="text">
+                    </div>
+                    <div class="an-field">
+                      <label for="na-location">Ubicación</label>
+                      <input id="na-location" name="location" class="an-input" type="text">
+                    </div>
+                    <div class="an-field">
+                      <label for="na-email">Correo electrónico</label>
+                      <input id="na-email" name="email" class="an-input an-input--mono" type="email">
+                    </div>
+                    <div class="an-field">
+                      <label for="na-ig">Instagram (sin @)</label>
+                      <input id="na-ig" name="instagram" class="an-input an-input--mono" type="text">
+                    </div>
+                    <div class="an-field">
+                      <label for="na-web">Sitio web</label>
+                      <input id="na-web" name="website" class="an-input an-input--mono" type="url" placeholder="https://…">
+                    </div>
+                    <div class="an-field an-field--full">
+                      <label for="na-bio">Biografía</label>
+                      <textarea id="na-bio" name="bio" class="an-textarea" rows="3"></textarea>
+                    </div>
+                  </div>
+                  <div class="an-check-row">
+                    <label><input type="checkbox" name="is_active" checked> Activo en directorio</label>
+                  </div>
+                  <div>
+                    <button type="submit" class="an-btn an-btn--primary">Crear autor</button>
+                  </div>
+                </form>
+              </div>
+            </details>
+
+            <div id="admin-authors-list"></div>
+          </section>
+
+          <!-- TAB 5: AUDIT -->
+          <section class="an-admin-section" data-admin-panel="audit" aria-label="Registro de auditoría" hidden>
+            <div class="an-panel">
+              <p class="an-rubric" style="margin:0 0 0.9rem">Actividad reciente</p>
+              <div class="an-table-wrap">
+                <table class="an-table">
+                  <thead>
+                    <tr>
+                      <th>Fecha</th>
+                      <th>Acción</th>
+                      <th>Entidad</th>
+                      <th>Detalle</th>
+                      <th>IP</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-audit-body">
+                    <tr>
+                      <td colspan="5" class="an-muted">Sin datos todavía.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 6: SECURITY -->
+          <section class="an-admin-section" data-admin-panel="security" aria-label="Seguridad y rotación de clave" hidden>
+            <div class="an-panel" style="max-width:34rem">
+              <p class="an-rubric" style="margin:0">Seguridad</p>
+              <h2 style="margin:0.35rem 0 0.5rem;font-weight:400;font-size:1.35rem">Rotar clave de curaduría</h2>
+              <p class="an-muted" style="margin:0 0 1.25rem;font-size:0.94rem">
+                La nueva clave reemplaza el hash PBKDF2-SHA256 en <code>private_community.app_config</code>. Usa al menos 8 caracteres.
+              </p>
+
+              <form id="change-password-form" class="an-form">
+                <div class="an-field">
+                  <label for="pw-current">Clave actual *</label>
+                  <input id="pw-current" name="currentPassword" class="an-input an-input--mono" type="password" required autocomplete="current-password">
+                </div>
+                <div class="an-field">
+                  <label for="pw-new">Nueva clave *</label>
+                  <input id="pw-new" name="newPassword" class="an-input an-input--mono" type="password" required minlength="8" autocomplete="new-password">
+                </div>
+                <div class="an-field">
+                  <label for="pw-confirm">Confirmar nueva clave *</label>
+                  <input id="pw-confirm" name="confirmPassword" class="an-input an-input--mono" type="password" required minlength="8" autocomplete="new-password">
+                </div>
+                <div id="pw-status" class="an-alert" role="status" hidden></div>
+                <div>
+                  <button type="submit" class="an-btn an-btn--primary">Actualizar clave</button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="an-wrap">
+      <div class="site-footer__inner">
+        <div class="site-footer__colophon">
+          <span class="site-footer__brand">Anemoia</span>
+          <p class="site-footer__note">Mesa editorial privada · Conectada a Supabase y Vercel.</p>
+        </div>
+        <nav class="site-footer__nav" aria-label="Enlaces del colofón">
+          <a href="./index.html">Portada</a>
+          <a href="./archivo.html">Archivo</a>
+          <a href="./autores.html">Autores</a>
+          <a href="./invitacion.html">Invitación</a>
+          <a href="./admin.html">Curaduría</a>
+        </nav>
+      </div>
+      <p class="site-footer__signature">Hecho con &lt;3 por <a href="https://lott-campuzano.vercel.app/" target="_blank" rel="noopener noreferrer">Lott Campuzano</a></p>
+    </div>
+  </footer>
+
+  <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/supabase-client.js"></script>
+  <script src="./assets/js/main.js"></script>
+  <script src="./assets/js/admin.js"></script>
+</body>
+</html>
