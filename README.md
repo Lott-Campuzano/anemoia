@@ -77,6 +77,14 @@ Optional environment overrides (see `.env.example`):
 - `SUPABASE_URL` — defaults to the project's public Supabase URL.
 - `SUPABASE_PUBLISHABLE_KEY` — public publishable key only (never place `service_role` keys in client or Vercel public envs).
 
+### Documentation & Help
+
+- **Full manual (Getting Started → Troubleshooting):** [`docs/DOCUMENTACION.md`](docs/DOCUMENTACION.md)
+- **Interactive Help page:** `ayuda.html` *(published on Vercel once imported)*
+- **Contact (only official channels):**
+  - Open a GitHub Issue: <https://github.com/Lott-Campuzano/anemoia/issues/new>
+  - Email: <mailto:lott-campuzano@proton.me> (`lott-campuzano@proton.me`)
+
 ---
 
 <a id="español"></a>
