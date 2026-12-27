@@ -4,7 +4,7 @@
    - En Vercel: consulta primero `/api/catalog` (GET) y `/api/community` (POST)
      en el mismo origen.
    - En local (file:// o servidor estático sin API): cambia transparentemente
-     a Supabase REST + Edge Function `community-api` (`app: "anemoia"`).
+     a la Edge Function aislada `anemoia-api` (esquema `anemoia`, rol `app_anemoia`).
    - Sin conexión: activa el respaldo local de `assets/js/data.js` aplicando
      el mismo patrón de retiro automático de textos demo (La Freqüencia 2.0).
    ========================================================================== */
@@ -13,7 +13,7 @@
 
   const SUPABASE_URL = "https://llhtwmbtpuzjuzijufnl.supabase.co";
   const PUBLISHABLE_KEY = "sb_publishable_7VBedrNmI8DrqOO1xTmTVw_TY5KSx20";
-  const DIRECT_API_URL = `${SUPABASE_URL}/functions/v1/community-api`;
+  const DIRECT_API_URL = `${SUPABASE_URL}/functions/v1/anemoia-api`;
   const APP = "anemoia";
   const TOKEN_KEY = "anemoia.admin.session.v1";
 
@@ -136,8 +136,9 @@
     };
   }
 
-  async function restGet(path) {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+  async function directCatalogGet() {
+    const res = await fetch(DIRECT_API_URL, {
+      method: "GET",
       headers: {
         apikey: PUBLISHABLE_KEY,
         authorization: `Bearer ${PUBLISHABLE_KEY}`,
@@ -145,7 +146,7 @@
       },
       cache: "no-store"
     });
-    if (!res.ok) throw new Error(`Supabase REST (${res.status})`);
+    if (!res.ok) throw new Error(`Supabase anemoia-api (${res.status})`);
     return res.json();
   }
 
@@ -167,7 +168,7 @@
             const totalDemoInDb = Number(data.meta?.totalDemoInDb ?? activeDemoCount);
             return {
               ok: true,
-              source: data.source || "vercel+supabase",
+              source: data.source || "vercel+supabase-isolated",
               authors,
               pieces,
               meta: { realCount, activeDemoCount, totalDemoInDb }
@@ -175,22 +176,27 @@
           }
         }
       } catch {
-        /* Local static server or offline — proceed to direct Supabase fallback */
+        /* Local static server or offline — proceed to isolated Edge Function fallback */
       }
     }
 
-    // 2) Direct Supabase REST fallback
+    // 2) Direct isolated Supabase Edge Function fallback
     try {
-      const [rawAuthors, rawPieces] = await Promise.all([
-        restGet(
-          "anemoia_authors?select=id,slug,name,alias,bio,location,website,instagram,is_founder,is_demo,is_active,created_at&is_active=eq.true&order=is_founder.desc,created_at.asc"
-        ),
-        restGet(
-          "anemoia_pieces?select=id,slug,author_id,author_name,title,form,year,epigraph,body,author_note,dedication,reading_minutes,featured,is_demo,is_published,sort_order,created_at&is_published=eq.true&order=sort_order.asc,created_at.desc"
-        )
-      ]);
-      const result = applyAutoRetiringDemo(rawAuthors, rawPieces);
-      return { ok: true, source: "supabase-direct", ...result };
+      const direct = await directCatalogGet();
+      if (direct && direct.ok && Array.isArray(direct.pieces)) {
+        const pieces = direct.pieces.map(normalizePiece);
+        const authors = (Array.isArray(direct.authors) ? direct.authors : []).map(normalizeAuthor);
+        const realCount = Number(direct.meta?.realCount ?? pieces.filter((p) => !p.is_demo).length);
+        const activeDemoCount = Number(direct.meta?.activeDemoCount ?? pieces.filter((p) => p.is_demo).length);
+        const totalDemoInDb = Number(direct.meta?.totalDemoInDb ?? activeDemoCount);
+        return {
+          ok: true,
+          source: direct.source || "supabase-isolated",
+          authors,
+          pieces,
+          meta: { realCount, activeDemoCount, totalDemoInDb }
+        };
+      }
     } catch (err) {
       console.warn("Anemoia · respaldo local activado:", err instanceof Error ? err.message : err);
     }

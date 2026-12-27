@@ -33,11 +33,11 @@ Designed after independent print literary journals (*Acantilado*, *Sexto Piso*, 
 ### Vercel + Supabase Architecture
 
 - **Zero-dependency Vercel Node 22 Functions (`api/`):**
-  - `GET /api/catalog` (`api/catalog.js`): Queries `anemoia_authors` (`is_active=eq.true`) and `anemoia_pieces` (`is_published=eq.true`) from Supabase REST, applies the auto-retiring demo rule, and serves edge-cached JSON (`s-maxage=15, stale-while-revalidate=60`).
-  - `POST /api/community` (`api/community.js`): Same-origin proxy that locks every request to `app: "anemoia"`, forwards `x-admin-token` and client IP (`x-forwarded-for`), and relays to the Supabase Edge Function `/functions/v1/community-api`.
-  - `GET /api/health` (`api/health.js`): Verifies runtime status and live Supabase REST reachability with latency measurement.
-- **Hybrid Client (`assets/js/supabase-client.js`):** Calls same-origin `/api/catalog` and `/api/community` when hosted on Vercel, falls back transparently to direct Supabase REST / Edge Function when opened on a local static server, and degrades gracefully to `assets/js/data.js` when completely offline.
-- **Database Security (RLS):** Public keys hold read-only `SELECT` access on active authors and published pieces. Invitations (`anemoia_invites`), pending submissions (`anemoia_submissions`), credentials, and audit logs (`anemoia_audit_logs`) remain inaccessible directly from the browser and are mutated exclusively server-side in `community-api`.
+  - `GET /api/catalog` (`api/catalog.js`): Queries the isolated `anemoia-api` Supabase Edge Function, applies the auto-retiring demo rule, and serves edge-cached JSON (`s-maxage=15, stale-while-revalidate=60`).
+  - `POST /api/community` (`api/community.js`): Same-origin proxy that forwards `x-admin-token` and client IP (`x-forwarded-for`) directly to the isolated Edge Function `/functions/v1/anemoia-api`.
+  - `GET /api/health` (`api/health.js`): Verifies runtime status and live `anemoia-api` isolated schema reachability with latency measurement.
+- **Hybrid Client (`assets/js/supabase-client.js`):** Calls same-origin `/api/catalog` and `/api/community` when hosted on Vercel, falls back transparently to direct `anemoia-api` when opened on a local static server, and degrades gracefully to `assets/js/data.js` when completely offline.
+- **Database Isolation (`Supabase`):** Physically isolated inside dedicated PostgreSQL schema `anemoia` (`authors`, `pieces`, `invites`, `submissions`, `audit_logs`, `admin_config`, `rate_limits`) with least-privilege role `app_anemoia` (`SET LOCAL ROLE app_anemoia`) and strict RLS — zero PostgREST exposure, zero Storage access, and zero cross-access to sibling projects.
 - **Headers & Routing (`vercel.json`):** Clean URLs, rewrites (`/archivo`, `/autores`, `/invitacion`, `/admin`), security headers (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`), `X-Robots-Tag: noindex, nofollow` on `/admin`, and `Cache-Control: no-store` on private API endpoints.
 
 ### Invitation & Curation Workflow
@@ -99,11 +99,11 @@ Compañera literaria de **Mooral** (arte y diseño) e **Hiperfoco** (fotografía
 ### Arquitectura Vercel + Supabase
 
 - **Funciones Serverless en Node 22 sin dependencias (`api/`):**
-  - `GET /api/catalog` (`api/catalog.js`): Lee `anemoia_authors` (`is_active=eq.true`) y `anemoia_pieces` (`is_published=eq.true`) desde Supabase REST, aplica la regla de retiro automático de textos demo y responde con caché perimetral (`s-maxage=15, stale-while-revalidate=60`).
-  - `POST /api/community` (`api/community.js`): Proxy en el mismo origen que fija `app: "anemoia"`, reenvía `x-admin-token` y la IP del cliente (`x-forwarded-for`), y comunica con la Edge Function `/functions/v1/community-api`.
-  - `GET /api/health` (`api/health.js`): Comprueba la disponibilidad de Vercel y la conectividad real hacia Supabase REST con latencia en milisegundos.
-- **Cliente híbrido (`assets/js/supabase-client.js`):** Consulta primero `/api/catalog` y `/api/community` cuando corre en Vercel, cambia de forma transparente a Supabase REST / Edge Function al abrirse en un servidor estático local y recurre a `assets/js/data.js` si no hay conexión.
-- **Seguridad en base de datos (RLS):** La clave pública solo cuenta con permisos de lectura sobre autores activos y textos publicados. Las invitaciones (`anemoia_invites`), envíos pendientes (`anemoia_submissions`), credenciales y auditoría (`anemoia_audit_logs`) están protegidos del lado del servidor mediante `community-api`.
+  - `GET /api/catalog` (`api/catalog.js`): Consulta la Edge Function aislada `anemoia-api`, aplica la regla de retiro automático de textos demo y responde con caché perimetral (`s-maxage=15, stale-while-revalidate=60`).
+  - `POST /api/community` (`api/community.js`): Proxy en el mismo origen que reenvía `x-admin-token` y la IP del cliente (`x-forwarded-for`) hacia la Edge Function aislada `/functions/v1/anemoia-api`.
+  - `GET /api/health` (`api/health.js`): Comprueba la disponibilidad de Vercel y la conectividad real hacia `anemoia-api` con latencia en milisegundos.
+- **Cliente híbrido (`assets/js/supabase-client.js`):** Consulta primero `/api/catalog` y `/api/community` cuando corre en Vercel, cambia de forma transparente a `anemoia-api` al abrirse en un servidor estático local y recurre a `assets/js/data.js` si no hay conexión.
+- **Aislamiento en base de datos (`Supabase`):** Esquema PostgreSQL dedicado `anemoia` (`authors`, `pieces`, `invites`, `submissions`, `audit_logs`, `admin_config`, `rate_limits`) con rol de privilegio mínimo `app_anemoia` (`SET LOCAL ROLE app_anemoia`) y RLS estricto — sin exposición en `public`, sin acceso a Storage y aislado de proyectos hermanos.
 
 ### Flujo de invitación y curaduría
 

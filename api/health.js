@@ -25,7 +25,7 @@ module.exports = async function handler(req, res) {
 
   try {
     const upstream = await fetch(
-      `${supabaseUrl}/rest/v1/anemoia_pieces?select=id&is_published=eq.true&limit=1`,
+      `${supabaseUrl}/functions/v1/anemoia-api?check=health`,
       {
         method: "GET",
         headers: {
@@ -50,6 +50,8 @@ module.exports = async function handler(req, res) {
       ok: reachable,
       app: "anemoia",
       runtime: "vercel-node",
+      isolated: true,
+      schema: "anemoia",
       supabase: {
         reachable,
         status: upstream.status,
