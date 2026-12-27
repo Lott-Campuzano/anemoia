@@ -2042,3 +2042,7 @@ html[data-theme="paper"] .an-help-cta:not(.an-help-cta--ghost) { background: #1c
 html[data-theme="night"] .an-help-cta:not(.an-help-cta--ghost) { background: #f5efe6; color: #141210; border-color: #f5efe6; }
 .an-help-cta--ghost { background: transparent; color: inherit; }
 .an-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Keep inline <code> flowing naturally inside <summary> */
+.an-help-item summary { display: block; position: relative; padding-right: 2.6rem; }
+.an-help-item summary::after { position: absolute; right: 1.15rem; top: 50%; transform: translateY(-50%); }
