@@ -1,5 +1,7 @@
 <div align="center">
 
+<p align="center"><img src="assets/img/favicon.svg" width="84" height="84" alt="Anemoia" /></p>
+
 # Anemoia
 
 **An invite-only literary community archive for poetry, poetic prose, short essays, flash fiction, chronicles, and epistles.**  
