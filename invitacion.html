@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Portal por invitación para enviar poemas, prosa poética, ensayo breve, microcuento, crónica o epístola a Anemoia.">
+  <title>Invitación — Anemoia</title>
+  <script>(function(){try{var t=localStorage.getItem("anemoia.theme.v1");if(t!=="paper"&&t!=="night"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"night":"paper";}document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
+  <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/anemoia.css">
+</head>
+<body data-page="invitacion">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="an-wrap site-header__bar">
+      <a class="site-brand" href="./index.html" aria-label="Anemoia — Inicio">
+        <img class="site-brand__mark" src="./assets/img/favicon.svg" alt="" width="26" height="26">
+        <span class="site-brand__word">Anemoia</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="./index.html">Portada</a>
+        <a href="./archivo.html">Archivo</a>
+        <a href="./autores.html">Autores</a>
+        <a href="./invitacion.html" aria-current="page">Invitación</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Cambiar entre tema Papel y Noche">
+          <span class="theme-toggle__dot" aria-hidden="true"></span>
+          <span data-theme-label>Noche</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menú de navegación">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-drawer" id="mobile-menu" aria-label="Navegación móvil" hidden>
+      <div class="an-wrap mobile-drawer__links">
+        <a href="./index.html">Portada</a>
+        <a href="./archivo.html">Archivo</a>
+        <a href="./autores.html">Autores</a>
+        <a href="./invitacion.html" aria-current="page">Invitación</a>
+        <a href="./admin.html">Curaduría</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="an-page-head" aria-labelledby="inv-page-title">
+      <div class="an-wrap">
+        <p class="an-rubric">Publicación por invitación</p>
+        <h1 class="an-page-head__title" id="inv-page-title">Enviar un texto a Anemoia</h1>
+        <p class="an-page-head__lead">
+          Cada enlace o código <code>ANEMOIA-XXXX-XXXX</code> es de un solo uso y abre el compositor editorial con vista previa de estrofas en vivo.
+        </p>
+      </div>
+    </section>
+
+    <section class="an-section">
+      <div class="an-wrap">
+        <div id="inv-loading" class="an-panel an-gate" hidden>
+          <p class="an-mono an-muted" style="margin:0">Verificando invitación con Supabase…</p>
+        </div>
+
+        <div id="inv-gate" class="an-panel an-gate" hidden>
+          <p class="an-rubric" style="margin:0">Código personal</p>
+          <h2 style="margin:0.4rem 0 0;font-weight:400;font-size:1.55rem">Valida tu invitación</h2>
+          <p class="an-muted" style="margin:0.5rem 0 1.25rem;font-size:0.96rem">
+            Si recibiste un enlace directo, el código se verifica automáticamente. También puedes escribirlo aquí.
+          </p>
+
+          <form id="gate-form" class="an-form">
+            <div class="an-field">
+              <label for="gate-token">Código de invitación</label>
+              <input id="gate-token" name="token" class="an-input an-input--mono" type="text" autocomplete="off" placeholder="ANEMOIA-XXXX-XXXX" required>
+            </div>
+            <div id="gate-error" class="an-alert an-alert--error" role="alert" hidden></div>
+            <div>
+              <button type="submit" class="an-btn an-btn--primary">Verificar código</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="inv-composer" hidden>
+          <div class="an-alert an-alert--ok" style="margin-bottom:1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.5rem">
+            <span>Invitación activa: <strong id="inv-token-badge"></strong></span>
+            <span>Uso único · revisión curatorial</span>
+          </div>
+
+          <div class="an-composer-grid">
+            <form id="inv-form" class="an-panel an-form" novalidate>
+              <div>
+                <p class="an-rubric" style="margin:0">01 · Sobre el autor</p>
+                <p class="an-help" style="margin-top:0.25rem">Tu correo electrónico es privado y solo sirve para seguimiento editorial.</p>
+              </div>
+
+              <div class="an-form-grid">
+                <div class="an-field">
+                  <label for="f-name">Nombre completo *</label>
+                  <input id="f-name" name="name" class="an-input" type="text" required autocomplete="name" placeholder="Nombre con el que firmas">
+                </div>
+                <div class="an-field">
+                  <label for="f-alias">Seudónimo / alias</label>
+                  <input id="f-alias" name="alias" class="an-input" type="text" placeholder="Opcional">
+                </div>
+                <div class="an-field">
+                  <label for="f-email">Correo electrónico *</label>
+                  <input id="f-email" name="email" class="an-input an-input--mono" type="email" required autocomplete="email" placeholder="nombre@ejemplo.com">
+                </div>
+                <div class="an-field">
+                  <label for="f-location">Ciudad o lugar</label>
+                  <input id="f-location" name="location" class="an-input" type="text" placeholder="Ej. Oaxaca, CDMX, Madrid">
+                </div>
+                <div class="an-field">
+                  <label for="f-instagram">Instagram (sin @)</label>
+                  <input id="f-instagram" name="instagram" class="an-input an-input--mono" type="text" placeholder="usuario">
+                </div>
+                <div class="an-field">
+                  <label for="f-website">Sitio web o cuaderno</label>
+                  <input id="f-website" name="website" class="an-input an-input--mono" type="url" placeholder="https://…">
+                </div>
+                <div class="an-field an-field--full">
+                  <label for="f-bio">Nota biográfica breve</label>
+                  <textarea id="f-bio" name="bio" class="an-textarea" rows="3" placeholder="Dos o tres líneas para tu ficha en el directorio de autores."></textarea>
+                </div>
+              </div>
+
+              <hr class="an-rule">
+
+              <div>
+                <p class="an-rubric" style="margin:0">02 · Manuscrito</p>
+                <p class="an-help" style="margin-top:0.25rem">Los saltos de línea, espacios en blanco y estrofas se conservan tal cual los escribas.</p>
+              </div>
+
+              <div class="an-form-grid">
+                <div class="an-field an-field--full">
+                  <label for="f-title">Título del texto *</label>
+                  <input id="f-title" name="title" class="an-input" type="text" required placeholder="Título">
+                </div>
+                <div class="an-field">
+                  <label for="f-form">Forma literaria *</label>
+                  <select id="f-form" name="form" class="an-select" required>
+                    <option value="poesia">Poesía</option>
+                    <option value="prosa-poetica">Prosa poética</option>
+                    <option value="ensayo">Ensayo breve</option>
+                    <option value="microcuento">Microcuento</option>
+                    <option value="cronica">Crónica</option>
+                    <option value="epistola">Epístola</option>
+                  </select>
+                </div>
+                <div class="an-field">
+                  <label for="f-year">Año</label>
+                  <input id="f-year" name="year" class="an-input an-input--mono" type="text" maxlength="20" placeholder="2026">
+                </div>
+                <div class="an-field an-field--full">
+                  <label for="f-dedication">Dedicatoria (opcional)</label>
+                  <input id="f-dedication" name="dedication" class="an-input" type="text" placeholder="Ej. Para M., en la lluvia de octubre.">
+                </div>
+                <div class="an-field an-field--full">
+                  <label for="f-epigraph">Epígrafe (opcional)</label>
+                  <input id="f-epigraph" name="epigraph" class="an-input" type="text" placeholder="Cita breve o apunte previo al texto.">
+                </div>
+                <div class="an-field an-field--full">
+                  <label for="f-body">Cuerpo del texto *</label>
+                  <textarea id="f-body" name="body" class="an-textarea an-textarea--manuscript" required placeholder="Escribe o pega aquí tu poema o prosa…"></textarea>
+                  <p class="an-help" id="inv-body-counter">0 palabras · 0 líneas · ~1 min de lectura</p>
+                </div>
+                <div class="an-field an-field--full">
+                  <label for="f-note">Nota del autor (opcional)</label>
+                  <textarea id="f-note" name="authorNote" class="an-textarea" rows="3" placeholder="Contexto, cuaderno de origen o nota al pie del colofón."></textarea>
+                </div>
+              </div>
+
+              <div id="inv-status" class="an-alert" role="status" hidden></div>
+
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem">
+                <span class="an-help">Al enviar, tu invitación quedará registrada como utilizada.</span>
+                <button type="submit" id="inv-submit-btn" class="an-btn an-btn--primary">Enviar a curaduría</button>
+              </div>
+            </form>
+
+            <aside class="an-preview-pane" aria-label="Vista previa impresa del texto">
+              <div class="an-preview-pane__head">
+                <span class="an-rubric">Vista previa de lectura</span>
+                <span class="an-mono an-muted" id="prev-meta">Poesía · 1 min</span>
+              </div>
+              <div id="inv-live-preview"></div>
+            </aside>
+          </div>
+        </div>
+
+        <div id="inv-done" class="an-panel an-gate" hidden>
+          <p class="an-rubric" style="margin:0">Entrega registrada</p>
+          <h2 id="inv-done-title" style="margin:0.45rem 0 0;font-weight:400;font-size:1.75rem">Manuscrito recibido</h2>
+          <p class="an-muted" style="margin:0.75rem 0 1.35rem">
+            Tu texto ya forma parte de la mesa de lectura de Anemoia. En cuanto se apruebe en curaduría, aparecerá publicado en el archivo junto a tu ficha de autor.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem">
+            <a class="an-btn an-btn--primary" href="./index.html">Volver a la portada</a>
+            <a class="an-btn" href="./archivo.html">Explorar archivo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="an-wrap">
+      <div class="site-footer__inner">
+        <div class="site-footer__colophon">
+          <span class="site-footer__brand">Anemoia</span>
+          <p class="site-footer__note">Archivo literario por invitación · Poesía, prosa poética, ensayo breve, microcuento, crónica y epístola.</p>
+        </div>
+        <nav class="site-footer__nav" aria-label="Enlaces del colofón">
+          <a href="./index.html">Portada</a>
+          <a href="./archivo.html">Archivo</a>
+          <a href="./autores.html">Autores</a>
+          <a href="./invitacion.html">Invitación</a>
+          <a href="./admin.html">Curaduría</a>
+        </nav>
+      </div>
+      <p class="site-footer__signature">Hecho con &lt;3 por <a href="https://lott-campuzano.vercel.app/" target="_blank" rel="noopener noreferrer">Lott Campuzano</a></p>
+    </div>
+  </footer>
+
+  <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/supabase-client.js"></script>
+  <script src="./assets/js/main.js"></script>
+  <script src="./assets/js/invitacion.js"></script>
+</body>
+</html>
